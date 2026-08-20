@@ -9,9 +9,6 @@ const dismissMessage = document.querySelector('.dismiss-message');
 form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    console.log(email.value);
-    console.log(email.validity.valid)
-
     if (email.validity.valid && email.value !== '') {
         successCard.classList.remove('hidden');
         signUpCard.classList.add('hidden');
