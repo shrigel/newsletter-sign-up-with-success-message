@@ -29,7 +29,16 @@ body {
   font-size: 1rem;
   font-weight: normal;
   line-height: 1.5;
-  background-color: var(--blue-800);
+  background-color: var(--blue-700);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 2.5rem;
 }
 
 h1,
@@ -39,10 +48,12 @@ label,
 }
 
 main {
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
+  border-radius: 2rem;
+  box-shadow: 0 5px 10px 0.5px rgba(0, 0, 0, 0.5);
 }
 
 button {
@@ -53,6 +64,11 @@ button {
   font-weight: bold;
   border-radius: 0.5rem;
   cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+button:hover, button:active {
+  background: linear-gradient(to right, var(--red), #ff521b);
+  box-shadow: 0 0.5rem 1rem 0.1rem rgba(255, 106, 58, 0.5);
 }
 
 .sign-up-card {
@@ -74,7 +90,6 @@ button {
 .card-content {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   flex: 1;
   gap: 1rem;
   padding: 2rem;
@@ -114,15 +129,59 @@ button {
   gap: 0.5rem;
 }
 
+.success-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--white);
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
 .success-message {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  gap: 2rem;
+}
+.success-message svg {
+  height: 4rem;
+  width: 4rem;
+}
+
+.sign-up-card.hidden,
+.success-card.hidden {
   display: none;
 }
 
-.attribution {
-  font-size: 0.6875rem;
-  text-align: center;
+@media (min-width: 768px) {
+  main {
+    width: unset;
+    margin: 2rem;
+  }
+  h1 {
+    font-size: 3rem;
+  }
+  .sign-up-card {
+    min-height: unset;
+    width: unset;
+    padding: 2rem;
+    justify-content: center;
+    border-radius: 2rem;
+  }
+  .success-card {
+    min-height: unset;
+    max-width: unset;
+    justify-content: center;
+    border-radius: 2rem;
+    gap: 2rem;
+    max-width: 27.5rem;
+  }
 }
-
-.attribution a {
-  color: hsl(228, 45%, 44%);
+@media (min-width: 1024px) {
+  .sign-up-card {
+    flex-direction: row-reverse;
+  }
 }/*# sourceMappingURL=style.css.map */
