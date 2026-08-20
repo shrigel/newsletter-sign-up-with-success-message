@@ -1,112 +1,209 @@
-# Frontend Mentor - Newsletter sign-up form with success message
+# Frontend Mentor - Newsletter Sign-up Form with Success Message Solution
 
-![Design preview for the Newsletter sign-up form with success message coding challenge](./preview.jpg)
+This is my solution to the **Newsletter Sign-up Form with Success Message** challenge on Frontend Mentor. The objective of this project is to recreate a responsive newsletter sign-up experience while practicing form validation, responsive layouts, SCSS, JavaScript interactivity, and state management.
 
-## Welcome! 👋
+## Preview
 
-Thanks for checking out this front-end coding challenge.
+![Newsletter Sign-up Form Preview](./assets/images/preview.png)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Links
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+- **Live Site:** https://shrigel.github.io/newsletter-sign-up-with-success-message/
+- **Frontend Mentor Challenge:** https://www.frontendmentor.io/challenges/newsletter-signup-form-with-success-message-3FC1AZbNrv
 
-## The challenge
+## Built With
 
-Your challenge is to build out this newsletter form and get it looking as close to the design as possible.
+- Semantic HTML5
+- CSS3
+- SCSS / Sass
+- Vanilla JavaScript
+- Flexbox
+- CSS Custom Properties
+- Responsive Design
+- Responsive Images with `<picture>`
+- Media Queries
+- Local Roboto Font (`@font-face`)
+- HTML5 Form Validation API
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+## Layout
 
-Your users should be able to:
+The original design was created for the following viewport widths:
 
-- Add their email and submit the form
-- See a success message with their email after successfully submitting the form
-- See form validation messages if:
-  - The field is left empty
-  - The email address is not formatted correctly
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
+- **Mobile:** 375px
+- **Desktop:** 1440px
 
-### Want some support on the challenge? 
+The interface adapts across multiple breakpoints, using dedicated illustration assets for mobile, tablet, and desktop layouts. The desktop version rearranges the content into a two-column layout while preserving the original spacing and proportions.
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+## Style Guide
 
-## Where to find everything
+### Colors
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+#### Primary
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+| Color | HSL |
+|--------|-----|
+| Red | `hsl(4, 100%, 67%)` |
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+#### Neutral
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+| Color | HSL |
+|--------|-----|
+| Blue 800 | `hsl(234, 29%, 20%)` |
+| Blue 700 | `hsl(235, 18%, 26%)` |
+| Grey | `hsl(0, 0%, 58%)` |
+| White | `hsl(0, 0%, 100%)` |
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### Typography
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+**Body Copy**
 
-## Using AI coding assistants
+- Paragraph font size: **16px**
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+**Font**
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+- **Family:** [Roboto](https://fonts.google.com/specimen/Roboto)
+- **Weights:** 400, 700
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+> The project uses locally hosted Roboto font files through `@font-face` instead of loading the font from Google Fonts.
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+## Project Structure
 
-## Building your project
+```text
+├── assets
+│   ├── fonts
+│   │   ├── LICENSE.txt
+│   │   ├── Roboto-Bold.ttf
+│   │   └── Roboto-Regular.ttf
+│   └── images
+│       ├── favicon-32x32.png
+│       ├── icon-list.svg
+│       ├── icon-success.svg
+│       ├── illustration-sign-up-desktop.svg
+│       ├── illustration-sign-up-mobile.svg
+│       ├── illustration-sign-up-tablet.svg
+│       └── preview.png
+├── script
+│   └── script.js
+├── style
+│   ├── style.css
+│   ├── style.css.map
+│   └── style.scss
+├── index.html
+└── README.md
+```
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+## Form Validation
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+The project uses the browser's built-in HTML5 validation API while adding custom UI feedback.
 
-## Deploying your project
+When the form is submitted:
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+- Valid email → Displays the success screen.
+- Invalid email → Shows an error message and highlights the input.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+The validation logic is implemented with JavaScript:
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+```javascript
+if (email.validity.valid && email.value !== '') {
+    successCard.classList.remove('hidden');
+    signUpCard.classList.add('hidden');
+    userEmail.textContent = email.value;
+} else {
+    errorMessage.classList.remove('hidden');
+    email.classList.add('invalid');
+}
+```
 
-## Create a custom `README.md`
+This combines native validation with custom styling.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+## Success State
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+After a successful submission, the interface switches from the sign-up form to a dedicated success screen.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+The submitted email is inserted dynamically:
 
-## Submitting your solution
+```javascript
+userEmail.textContent = email.value;
+```
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+The **Dismiss message** button resets the interface by:
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+- Hiding the success screen.
+- Showing the form again.
+- Clearing the email field.
+- Removing validation styling.
+- Resetting the displayed email.
 
-## Sharing your solution
+## Responsive Images
 
-There are multiple places you can share your solution:
+The project uses the `<picture>` element to serve different illustrations for each breakpoint.
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+```html
+<picture>
+  <source media="(min-width: 1024px)"
+          srcset="./assets/images/illustration-sign-up-desktop.svg">
+  <source media="(min-width: 768px)"
+          srcset="./assets/images/illustration-sign-up-tablet.svg">
+  <img
+    src="./assets/images/illustration-sign-up-mobile.svg"
+    alt="Sign up illustration"
+  >
+</picture>
+```
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+This ensures each device receives the most appropriate asset.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+## Local Fonts
 
-## Got feedback for us?
+Instead of loading fonts from Google Fonts, the project uses locally hosted Roboto font files through `@font-face`.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+```scss
+@font-face {
+    font-family: 'Roboto';
+    src: url('../assets/fonts/Roboto-Regular.ttf');
+}
+```
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+This improves asset consistency and allows the project to work independently of external font requests.
 
-**Have fun building!** 🚀
+## SCSS
+
+The project uses **SCSS** as the primary stylesheet source.
+
+The `style.scss` file is compiled into `style.css`, while `style.css.map` is included to improve debugging between the source SCSS and the generated CSS.
+
+SCSS nesting is used throughout the project to keep related styles grouped together.
+
+Example:
+
+```scss
+.sign-up-form {
+    input {
+        &.invalid {
+            border: 1px solid var(--red);
+            color: var(--red);
+        }
+    }
+}
+```
+
+This keeps component styles organized and easier to maintain.
+
+## What I Practiced
+
+Through this project, I practiced:
+
+- Building a responsive multi-state interface.
+- Using the HTML5 Form Validation API with custom UI feedback.
+- Managing UI state transitions with Vanilla JavaScript.
+- Creating personalized success messages.
+- Resetting application state after user interactions.
+- Serving responsive illustrations with the `<picture>` element.
+- Loading local fonts with `@font-face`.
+- Organizing styles using SCSS nesting and CSS Custom Properties.
+- Creating responsive layouts across mobile, tablet, and desktop breakpoints.
+
+## Author
+
+- GitHub - [@shrigel](https://github.com/shrigel)
+- Frontend Mentor - [@shrigel](https://www.frontendmentor.io/profile/shrigel)

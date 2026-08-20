@@ -45,7 +45,7 @@ h1 {
 
 h1,
 label,
-.email {
+.user-email {
     font-weight: bold;
 }
 
@@ -128,6 +128,23 @@ button {
         padding: 1rem;
         border: 1px solid var(--gray);
         border-radius: 0.5rem;
+
+        &.invalid {
+            border: 1px solid var(--red);
+            color: var(--red);
+            background-color: rgb(255, 58, 68, 0.1);
+        }
+    }
+}
+
+.label-box {
+    display: flex;
+    justify-content: space-between;
+
+    .error-message {
+        color: var(--red);
+        font-weight: bold;
+        font-size: small;
     }
 }
 
@@ -160,8 +177,7 @@ button {
     }
 }
 
-.sign-up-card.hidden,
-.success-card.hidden {
+.hidden {
     display: none;
 }
 
