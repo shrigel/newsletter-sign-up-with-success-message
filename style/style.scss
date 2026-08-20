@@ -47,12 +47,6 @@ main {
     width: 100%;
 }
 
-input {
-    padding: 1rem;
-    border: 1px solid var(--gray);
-    border-radius: 0.5rem;
-}
-
 button {
     border: none;
     padding: 1rem;
@@ -83,21 +77,40 @@ button {
     flex-direction: column;
     justify-content: space-between;
     flex: 1;
+    gap: 1rem;
     padding: 2rem;
 }
 
 .feature {
     list-style: none;
-}
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 
-.feature li::before {
-    content: url('../assets/images/icon-list.svg');
+    li {
+        display: flex;
+        gap: 1rem;
+
+        &::before {
+            content: url('../assets/images/icon-list.svg');
+        }
+    }
 }
 
 .sign-up-form {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+
+    label {
+        font-size: small;
+    }
+
+    input {
+        padding: 1rem;
+        border: 1px solid var(--gray);
+        border-radius: 0.5rem;
+    }
 }
 
 .input-field {
